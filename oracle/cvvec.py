@@ -171,6 +171,16 @@ def main():
         for kind, fl, kw in [("warp_lin", cv2.INTER_LINEAR, {"borderMode": cv2.BORDER_REPLICATE}), ("warp_nn", cv2.INTER_NEAREST, {})]:
             v["ties"].append({"kind": kind, "name": f"shift{t}", "w": 4, "h": 4, "src": hexs(s4), "m": [bits(x) for x in m.ravel()],
                               "out": dig(cv2.warpAffine(s4, m, (4, 4), flags=fl, **kw))})
+    # the same ties on a plane 20 px wide, so the vector body (16 px) and the scalar tail both meet them
+    wide = rng.integers(0, 256, (6, 20), dtype=np.uint8)
+    mx = (np.arange(20, dtype=np.float32) + np.float32(0.5))[None]
+    my = np.full_like(mx, 2.5)
+    v["ties"].append({"kind": "remap", "name": "wide", "w": 20, "h": 6, "ow": 20, "src": hexs(wide), "mx": hexs(mx), "my": hexs(my),
+                      "out": dig(cv2.remap(wide, mx, my, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))})
+    m = np.array([[1, 0, 0.5], [0, 1, 0.5]], np.float64)
+    for kind, fl, kw in [("warp_lin", cv2.INTER_LINEAR, {"borderMode": cv2.BORDER_REPLICATE}), ("warp_nn", cv2.INTER_NEAREST, {})]:
+        v["ties"].append({"kind": kind, "name": "wide", "w": 20, "h": 6, "src": hexs(wide), "m": [bits(x) for x in m.ravel()],
+                          "out": dig(cv2.warpAffine(wide, m, (20, 6), flags=fl, **kw))})
     # connectedComponentsWithStats (8-connectivity) bounding boxes in OpenCV's label order, incl. equal components on one block row
     v["cc"] = []
     def cc_case(img):

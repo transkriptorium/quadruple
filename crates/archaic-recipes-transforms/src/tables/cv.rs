@@ -402,6 +402,7 @@ fn inverse_f32(m: &[[f64; 3]; 2]) -> [f32; 6] {
 
 /// Source position of destination pixel `(x, y)` in OpenCV 5.0's affine kernels (float, matrix narrowed to f32): the first `body` pixels
 /// of a row run the vector path (`fma(M0, x, y*M1 + M2)`), the rest the scalar tail (`fma(x, M0, y*M1) + M2`, as the AVX2 build contracts it).
+/// The tail formula is empirical (matched against the AVX2 wheel on random affines), not derived from the OpenCV source.
 fn affine_pos(im: &[f32; 6], x: usize, y: usize, body: usize) -> (f32, f32) {
     let (xf, yf) = (x as f32, y as f32);
     if x < body {

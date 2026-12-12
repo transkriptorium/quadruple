@@ -1,4 +1,4 @@
-//! Pillow-compatible image primitives (Pillow 12.3.0, the version `services/uv.lock` pins), so ports of the Python passes match PIL bit for bit.
+//! Pillow-compatible image primitives (Pillow 13.0.0, the production version), so ports of the Python passes match PIL bit for bit.
 //! Each function names the Pillow function it mirrors.
 mod resample;
 
