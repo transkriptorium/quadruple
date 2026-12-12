@@ -28,5 +28,6 @@ makes it: the BPE vocabulary is cut to the 2,449 token ids the recorded answers 
 token becomes an empty vocabulary entry), the byte-level decoder is kept. It decodes those ids to the same pieces as the full tokenizer
 (`tests/tokenizer.rs`); encoding with it is meaningless and any other id is an error in `QwenPieces`. The full 11 MB file is not committed.
 
-`live/`: one more page of the same kind (`medicina__abb86aa1-4d64-4c5a-a256-f1c5f380ea27__p0019`, a table page of the same dataset and filter) from a live run of the table pass on the production stack: its JPEG, the tables input ALTO, the ALTO the pass shipped, the recorded column-prior reply
+`live/`: one more page of the same kind (`medicina__abb86aa1-4d64-4c5a-a256-f1c5f380ea27__p0019`, a table page of the same dataset and filter) from a live run of the table pass on the production stack: the tables input ALTO, the ALTO the pass shipped, the recorded column-prior reply
 (`.prior.json`) and `.tables.png` (Pillow's decode with everything outside the table frames blacked out). `oracle/live_fixture.py` builds them.
+The page's JPEG is not committed (it is the public BNE page; sha256 `787e2cdee97ae2444590d9b7885ad112628b8ee9101f802508641adbd2570eda`, 835,565 bytes); `.tables.png` is its Pillow 13.0.0 decode.

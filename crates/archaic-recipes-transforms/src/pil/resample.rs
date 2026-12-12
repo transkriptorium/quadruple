@@ -1,4 +1,4 @@
-//! Pillow's two-pass convolution resize, mirroring Pillow 12.3.0 `src/libImaging/Resample.c`
+//! Pillow's two-pass convolution resize, mirroring Pillow 13.0.0 `src/libImaging/Resample.c`
 //! (`precompute_coeffs`, `normalize_coeffs_8bpc`, `ImagingResampleHorizontal_8bpc`/`Vertical_8bpc`,
 //! `ImagingResampleInner`) for 8-bit 3-band images and the whole-image box.
 use image::RgbImage;
@@ -130,13 +130,7 @@ pub fn resize(im: &RgbImage, w: u32, h: u32, f: Filter) -> Option<RgbImage> {
     if im.width() == 0 || im.height() == 0 {
         return Some(RgbImage::new(w, h)); // Pillow fills an empty source with black
     }
-    let (iw, ih) = (im.width() as usize, im.height() as usize);
-    let (w, h) = (w as usize, h as usize);
-    if ih > iw * 100 && h < ih {
-        // Pillow 12: a very tall image shrinks vertically first (Image.resize), then horizontally
-        return core(&core(im, iw as u32, h as u32, f)?, w as u32, h as u32, f);
-    }
-    core(im, w as u32, h as u32, f)
+    core(im, w, h, f)
 }
 
 /// `Image.core.resize` (`ImagingResample`) over the whole image.
@@ -152,23 +146,33 @@ fn core(im: &RgbImage, w: u32, h: u32, f: Filter) -> Option<RgbImage> {
     let (need_h, need_v) = (w != iw, h != ih);
     let ch = precompute(iw, w, f);
     let cv = precompute(ih, h, f);
-    let first = cv.bounds[0].0;
-    let last = cv.bounds[h - 1].0 + cv.bounds[h - 1].1;
     let mut cur = im.as_raw().clone();
     let (mut cw, mut chh) = (iw, ih);
     let mut cv = cv;
-    if need_h {
-        for b in &mut cv.bounds {
-            b.0 -= first;
+    // Pillow 13 (`ImagingResampleInner`): a height shrunk by more than twice the width's shrink runs the vertical pass first
+    let horizontal_first = !(ih > h && (ih - h) as i64 > (iw as i64 - w as i64) * 2);
+    if horizontal_first {
+        if need_h {
+            let (first, last) = (cv.bounds[0].0, cv.bounds[h - 1].0 + cv.bounds[h - 1].1);
+            for b in &mut cv.bounds {
+                b.0 -= first;
+            }
+            // only the source rows the vertical pass reads are filtered
+            let rows = &cur[first * iw * 3..last * iw * 3];
+            cur = pass(rows, iw, last - first, &ch, w, true);
+            (cw, chh) = (w, last - first);
         }
-        // only the source rows the vertical pass reads are filtered
-        let rows = &cur[first * iw * 3..last * iw * 3];
-        cur = pass(rows, iw, last - first, &ch, w, true);
-        (cw, chh) = (w, last - first);
-    }
-    if need_v {
+        if need_v {
+            cur = pass(&cur, cw, chh, &cv, h, false);
+            chh = h;
+        }
+    } else {
         cur = pass(&cur, cw, chh, &cv, h, false);
         chh = h;
+        if need_h {
+            cur = pass(&cur, cw, chh, &ch, w, true);
+            cw = w;
+        }
     }
     Some(RgbImage::from_raw(cw as u32, chh as u32, cur).expect("size"))
 }

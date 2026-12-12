@@ -7,7 +7,7 @@
 
   uv run oracle/live_fixture.py <pid> <page.jpg> <tables_input.alto.xml> <tables_output.alto.xml> <model_calls.json>
 
-Writes <pid>.jpg, <pid>.input.alto.xml, <pid>.output.alto.xml (the ALTO the live pass shipped), <pid>.prior.json (the Qwen column-prior
+Writes <pid>.input.alto.xml, <pid>.output.alto.xml (the ALTO the live pass shipped), <pid>.prior.json (the Qwen column-prior
 reply and its prompt token count, taken from the recorded model calls) and <pid>.tables.png: the page as Pillow decodes it with everything
 outside the table frames blacked out (the pass only reads those crops), so a test can feed the Rust pass Pillow's pixels.
 """
@@ -19,7 +19,6 @@ NS = "http://www.loc.gov/standards/alto/ns-v4#"
 pid, jpg, inp, out, calls = sys.argv[1:6]
 dst = pathlib.Path(__file__).resolve().parent.parent / "fixtures/bne/live"
 dst.mkdir(exist_ok=True)
-shutil.copy(jpg, dst / f"{pid}.jpg")
 shutil.copy(inp, dst / f"{pid}.input.alto.xml")
 shutil.copy(out, dst / f"{pid}.output.alto.xml")
 priors = [(c["response"]["choices"][0]["message"]["content"], c["response"]["usage"]["prompt_tokens"])
