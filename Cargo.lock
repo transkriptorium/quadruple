@@ -93,7 +93,7 @@ dependencies = [
 
 [[package]]
 name = "archaic-recipes-cli"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "archaic-recipes-core",
  "archaic-recipes-run",
@@ -102,17 +102,20 @@ dependencies = [
  "axum",
  "bytes",
  "clap",
+ "flate2",
  "futures",
  "image",
  "parquet",
+ "quick-xml",
  "serde_json",
  "serde_yaml",
+ "tar",
  "tokio",
 ]
 
 [[package]]
 name = "archaic-recipes-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -122,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "archaic-recipes-run"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "archaic-recipes-core",
  "archaic-recipes-transforms",
@@ -141,7 +144,7 @@ dependencies = [
 
 [[package]]
 name = "archaic-recipes-testkit"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "archaic-recipes-run",
  "archaic-recipes-transforms",
@@ -156,7 +159,7 @@ dependencies = [
 
 [[package]]
 name = "archaic-recipes-transforms"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "archaic-recipes-testkit",
  "base64 0.22.1",
@@ -728,6 +731,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
 dependencies = [
  "simd-adler32",
+]
+
+[[package]]
+name = "filetime"
+version = "0.2.30"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1255e7a9f1902190d4c10a75f2f7f495d3d3ce13e9ba26e6c48683a0f4dbed7"
+dependencies = [
+ "cfg-if",
+ "libc",
 ]
 
 [[package]]
@@ -1324,6 +1337,12 @@ name = "libm"
 version = "0.2.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+
+[[package]]
+name = "linux-raw-sys"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "litemap"
@@ -2012,6 +2031,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustix"
+version = "1.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+dependencies = [
+ "bitflags",
+ "errno",
+ "libc",
+ "linux-raw-sys",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "rustls"
 version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2391,6 +2423,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "tar"
+version = "0.4.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f6221d9a6003c78398e3b239969f352578258df48c8eb051caadae0015bc840"
+dependencies = [
+ "filetime",
+ "libc",
+ "xattr",
 ]
 
 [[package]]
@@ -3006,6 +3049,16 @@ name = "writeable"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
+
+[[package]]
+name = "xattr"
+version = "1.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "963d6fab92d5504b971dc8bd90ca743c2575e590bc8071ea5bc571598667ae08"
+dependencies = [
+ "libc",
+ "rustix",
+]
 
 [[package]]
 name = "yoke"

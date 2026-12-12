@@ -5,8 +5,8 @@ Twelve pre-1900 newspaper pages from the Biblioteca Nacional de España, taken f
 different titles; the mix covers an advert page, a table, a figure and a tiny page. `selection.json` pins the pages
 (page id `<theme>__<issue_uuid>__p<NNNN>`) and carries each issue's title (all issues are dated before 1900-01-01 by the recorder filter).
 
-Layout (in `pages/`, `recorded/`, `oracle/`, `shipped/`) is described in `oracle/record_fixtures.py`, which produced it
-against the live layout and PERO services. No client data.
+Recorded with the Python pipeline at tag `oracle-python`; re-recording needs that tree. The recorders and the oracle scripts named below
+(`oracle/*.py` and the pass scripts) live there, not on this branch. Layout is `pages/`, `recorded/`, `oracle/`, `shipped/`. No client data.
 
 Imágenes procedentes de los fondos de la Biblioteca Nacional de España
 

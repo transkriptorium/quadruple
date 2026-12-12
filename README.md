@@ -4,18 +4,17 @@ Open recipe runner for document processing. A recipe is a versioned graph of ste
 
 The first recipe is `printed-docs`: layout analysis, PERO-OCR lines, Qwen3-VL line reading, tables, figure descriptions, ALTO assembly.
 
-Status: v0.1.0.
+Status: v0.3.0.
 
 ## Install
 
-You need a Rust toolchain (edition 2024) and [uv](https://docs.astral.sh/uv/). `read_lines`, `abbr`, `tables` and `describe` run in Rust against the `vllm` service; `read_lines` and `abbr` also need the model's `tokenizer.json` (`QWEN_TOKENIZER`). `uv sync` in `services/` installs only the light dependencies (the pass service itself, `layout` and `pero`).
+You need a Rust toolchain (edition 2024). The recipe needs no Python: every pass after the PERO call is a Rust transform. `read_lines`, `abbr`, `tables` and `describe` call the `vllm` service, and `read_lines` and `abbr` also need the model's `tokenizer.json` (`QWEN_TOKENIZER`).
 
 ```
 cargo install --git https://github.com/transkriptorium/archaic-recipes archaic-recipes-cli
-cd services && uv sync
 ```
 
-`services/pass_service.py` is the HTTP wrapper around the Python passes that are not yet ported to Rust. `recipes/printed-docs/README.md` lists the environment it needs. The model servers (layout and PERO) and `supervise.sh` live in `services/models/`.
+The services it calls are model servers: vLLM serving Qwen3-VL-8B-Instruct, PERO and PP-DocLayout. The PERO and layout servers and `supervise.sh` live in `services/models/`; they are the only Python in the repository, because they wrap models, not passes. `services/models/pyproject.toml` names their environment.
 
 ## Quick start
 
@@ -25,7 +24,7 @@ There is no user-facing mock mode. The recorded quick start is the end-to-end te
 cargo test -p archaic-recipes-cli --test e2e_recorded
 ```
 
-To run for real, start the services (layout, PERO, the pass service and its model servers), copy `recipes/printed-docs/services.example.yaml` to `services.yaml`, fix the URLs, then:
+To run for real, start the services (layout, PERO and vLLM), copy `recipes/printed-docs/services.example.yaml` to `services.yaml`, fix the URLs, then:
 
 ```
 archaic-recipes check recipes/printed-docs/recipe.yaml --services services.yaml

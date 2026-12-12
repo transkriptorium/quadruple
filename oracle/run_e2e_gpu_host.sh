@@ -1,7 +1,7 @@
 #!/bin/bash
 # Step 6: run archaic-recipes on the first 50 pages of one pre-1900 shard and compare with the shipped pipeline's ALTO for the same pages.
-# Starts nothing: layout, PERO, vLLM, TATR and pass_service must be up, and SERVICES must map them (see recipes/printed-docs/services.example.yaml).
-# Model servers: services/models/ (supervise.sh starts layout, PERO and TATR).
+# Starts nothing: layout, PERO and vLLM must be up, and SERVICES must map them (see recipes/printed-docs/services.example.yaml).
+# Model servers: services/models/ (supervise.sh starts vLLM, layout and PERO).
 #
 #   SHARD=<shard>.parquet SERVICES=<services.yaml> [SHIPPED=<dir|tar>] [BNE_OUT=<dir>] [OUT=/tmp/q-e2e] [PAGES=50] oracle/run_e2e_gpu_host.sh
 #
@@ -27,4 +27,4 @@ if [ -z "${SHIPPED:-}" ]; then
   : "${SHIPPED:?no shipped ALTO for $tag under $BNE_OUT: fetch the tar with handoff and pass SHIPPED=}"
 fi
 echo "shipped: $SHIPPED"
-uv run oracle/compare_shipped.py --ours "$OUT" --shipped "$SHIPPED" --subset | tee "$OUT/compare.txt"
+cargo run --release -q -p archaic-recipes-cli --example compare_shipped -- --ours "$OUT" --shipped "$SHIPPED" --subset | tee "$OUT/compare.txt"

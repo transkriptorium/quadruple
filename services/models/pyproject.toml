@@ -1,0 +1,7 @@
+[project]
+name = "archaic-recipes-model-servers"
+version = "0"
+requires-python = ">=3.10"
+# Environment of the model servers only (layout_service.py, pero_service.py); the recipe itself needs no Python.
+# PP-DocLayout needs paddleocr, PERO needs pero-ocr and torch: install them in the venvs supervise.sh names.
+dependencies = ["lxml", "numpy", "pillow"]

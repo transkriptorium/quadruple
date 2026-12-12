@@ -1,4 +1,4 @@
-//! Port of the BNE runner's `layout_fix.fix_page_file` plus `layout_cleanup.cleanup` (printAIc passes, services/passes/bne): relabel
+//! Port of the BNE runner's `layout_fix.fix_page_file` plus `layout_cleanup.cleanup` (printAIc passes, at tag `oracle-python`): relabel
 //! `content` blocks, split lines that cross a column gutter, give orphan lines a block (tier 2: PP-DocLayout on a crop, else tier 1:
 //! extend the block above or add a synthetic one), then retype facing-page strips and merge fragmented synthetic lists.
 //! The tree is the lxml-faithful `El` of `alto_merge`, so the output serialises like the Python oracle.
